@@ -1,0 +1,442 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,graphicx}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\aut}{\operatorname{aut}}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cU}{\mathsf{U}}
+\newcommand{\fall}[2]{(#1)_{#2}}
+
+\title[Density obstructions and a rooted-completion barrier for planar universality]{Density obstructions and a sharp rooted-completion barrier\\for planar universality}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Edmond J. Safra Campus, Givat Ram, Jerusalem 9190401, Israel}
+\email{yspennstate@gmail.com}
+
+\date{December 1, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Determining the threshold at which the binomial random graph $G(n,p)$ simultaneously contains all $n$-vertex planar graphs of bounded maximum degree remains open. We establish two self-contained obstruction results that clarify the scale of this problem and delimit non-adaptive embedding strategies. First, we determine the exact supremum $D_\Delta$ of the $1$-density $m_1(H) = \max_{J \subseteq H,\, v(J) \ge 2} e(J)/(v(J)-1)$ over planar graphs of maximum degree at most $\Delta$: $D_\Delta$ equals $1, 3/2, 2, 12/5, 30/11$ for $\Delta = 1,2,3,4,5$ (attained respectively by $K_2, K_3, K_4$, the octahedron, and the icosahedron), and $D_\Delta = 3$ (unattained) for every $\Delta \ge 6$. An explicit family of degree-six planar triangulations further yields the necessary spanning condition $p \ge (e^{1/3} - o(1)) n^{-1/3}$ for $\Delta \ge 6$. Second, for any fixed $d$-vertex root graph $F$ on a root pool $X$ of size $N$ and a disjoint reservoir $U$ of size $m \sim \rho N$, we prove a Poisson limit for the number of present copies of $F$ in $X$ with no common neighbor in $U$, locating the sharp completion window $m p^d = (d - e(F)/d)\log N + (e(F)/d)\log\log N + c$. For cycle roots $C_d$, this yields a quantitative barrier to proof architectures that require completing every embedded wheel rim, while leaving open adaptive root-selection and absorption approaches.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+All graphs considered here are finite, simple, and undirected, and subgraph containment does not require induced copies. For a fixed integer $\Delta \ge 0$ and a host order $n$, let $\cP_{n,\Delta}$ denote the family of all $n$-vertex planar graphs of maximum degree at most $\Delta$, and let
+\[
+\cU_{n,\Delta} = \{G(n,p) \text{ contains every } H \in \cP_{n,\Delta}\}
+\]
+be the corresponding spanning universality event, where the embedding is allowed to depend on $H$. Recall that a function $q = q(n)$ is a threshold for $\cU_{n,\Delta}$ if $\PP(\cU_{n,\Delta}) \to 0$ whenever $p/q \to 0$ and $\PP(\cU_{n,\Delta}) \to 1$ whenever $p/q \to \infty$.
+
+A motivating open problem recorded by Han~\cite{Han} asks whether, for every fixed $\varepsilon > 0$ and $\Delta$, edge probability $p \ge n^{-1/3 + \varepsilon}$ already suffices for $\cU_{n,\Delta}$ to hold with high probability. By contrast, even for a single fixed planar triangulation of bounded degree, Euler's inequality suggests the benchmark scale $p \gg n^{-1/3}$, whereas passing from one target to simultaneous containment of the entire family $\cP_{n,\Delta}$ introduces both union-bound and structural obstacles.
+
+On the upper-bound side, Ferber and Nenadov~\cite[Theorems~1.1--1.2]{FN} established universality for spanning $d$-degenerate graphs of bounded maximum degree whenever $p \ge (n^{-1}\log^3 n)^{1/(2d)}$, and for all spanning graphs of maximum degree at most $\Delta \ge 3$ whenever $p \ge (n^{-1}\log^3 n)^{1/(\Delta - 1/2)}$. Because Euler's inequality implies that every planar graph is $5$-degenerate, these bounds give the sufficient condition
+\begin{equation}\label{eq:upper}
+p \ge \min\left\{(n^{-1}\log^3 n)^{1/10},\; (n^{-1}\log^3 n)^{1/(\Delta - 1/2)}\right\}
+\end{equation}
+for $\Delta \ge 3$. At $\Delta = 2$, every graph is a disjoint union of paths and cycles, hence planar, and Ferber, Kronenberg, and Luh~\cite[Theorem~1.1]{FKL} determined the exact threshold order $(\log n / n^2)^{1/3}$. More recently, Allen, B\"ottcher, and Liebenau~\cite{ABL} constructed sparse deterministic universal graphs for bounded degeneracy (a different host model), Allen, B\"ottcher, Kohayakawa, Naves, and Person~\cite[Theorem~6.1]{Making} proved a resilience result for degeneracy at most $(D-1)/2$ at $p \ge C(\log n / n)^{1/D}$ (requiring $D = 11$ for degeneracy $5$, which does not improve~\eqref{eq:upper}), and Vakhrushev and Zhukovskii~\cite{VZ} studied the existence of a spanning triangulation rather than simultaneous planar universality.
+
+A wide gap therefore separates the sufficient bound~\eqref{eq:upper} from the conjectured $n^{-1/3 + \varepsilon}$ scale. In this paper we do not improve~\eqref{eq:upper}; instead, using the notation summarized in Table~\ref{tab:notation}, we isolate two self-contained obstruction mechanisms that sharpen both the necessary density profile and the methodological barriers facing non-adaptive embedding proofs:
+\begin{enumerate}
+\item \emph{Exact planar $1$-density profile and constant lower bound} (Section~\ref{sec:density}): we evaluate the supremum $D_\Delta$ of $m_1(H)$ over planar graphs with $\Delta(H) \le \Delta$ for every $\Delta \ge 0$, identify the unique extremal Platonic witnesses for $\Delta \le 5$, construct explicit capped triangular cylinders $T_k$ with $\Delta(T_k) \le 6$ and $m_1(T_k) \to 3$, and deduce the spanning necessary bound $p \ge (e^{1/3} - o(1)) n^{-1/3}$ for $\Delta \ge 6$. Combining these strictly $1$-balanced witnesses with the factor theorems of Johansson--Kahn--Vu~\cite{JKV} and Burghart--Heckel--Kaufmann--M\"uller--Pasch~\cite{Sharp} sharpens the necessary scale by logarithmic factors along divisible orders.
+\item \emph{Sharp rooted-completion window and wheel-rim barrier} (Sections~\ref{sec:cone}--\ref{sec:implications}): for a fixed $d$-vertex root graph $F$ on a root pool $X$ of size $N$ and a disjoint reservoir $U$ of size $m \sim \rho N$, we prove by factorial moments that the number $Z_F$ of present copies of $F$ in $X$ lacking a common neighbor in $U$ converges to $\Poi(\lambda_F)$ inside the critical window $m p^d = (d - e(F)/d)\log N + (e(F)/d)\log\log N + c$. Intuitively, every present cycle rim $C_d$ in $X$ searches for an apex in the linear reservoir $U$; once $m p^d$ drops below $(d-1)\log N$, enough isolated rims appear that at least one fails to find an apex, blocking any proof strategy that demands universal completion of arbitrary embedded rims.
+\end{enumerate}
+
+The rooted-extension perspective builds on Spencer~\cite{Spencer} and connects directly to the adaptive root-selection step in~\cite[Section~5]{FN}. As emphasized in Section~\ref{sec:implications}, universal rooted completion is strictly stronger than ordinary universality, so our barrier rules out non-adaptive rim-completion architectures without obstructing adaptive or absorbing embeddings.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Principal notation used throughout the paper.}
+\label{tab:notation}
+\begin{tabular}{@{}p{.21\textwidth}p{.73\textwidth}@{}}
+\toprule
+Symbol & Meaning \\ \midrule
+$n, p, \Delta$ & Host vertex count, independent edge probability, and fixed maximum-degree bound. \\
+$\cP_{n,\Delta}, \cU_{n,\Delta}$ & Family of $n$-vertex planar graphs of degree at most $\Delta$, and universality event. \\
+$v(H), e(H), \aut(H)$ & Numbers of vertices, edges, and automorphisms of a graph $H$. \\
+$d_1(H), m_1(H)$ & $1$-density $e(H)/(v(H)-1)$ and its maximum over subgraphs with at least two vertices. \\
+$D_\Delta$ & Supremum of $m_1(H)$ over all planar graphs $H$ with $\Delta(H) \le \Delta$. \\
+$T_k$ & Capped triangular cylinder with $3k+2$ vertices, $9k$ edges, and $\Delta(T_k) \le 6$. \\
+$X, U, N, m, \rho$ & Disjoint root pool and reservoir; $|X| = N$, $|U| = m$, with $m/N \to \rho \in (0,\infty)$. \\
+$F, d, b, A$ & Fixed root graph with $d = v(F) \ge 1$, $b = e(F)$, and $A = \aut(F)$. \\
+$F^+, Z_F$ & Cone over $F$, and number of present copies of $F$ in $X$ with no apex in $U$. \\
+$a, L, c$ & Exponent $a = d - b/d > 0$, scale parameter $L = m p^d$, and window shift $c \in \mathbb{R}$. \\
+$\fall{x}{t}$ & Falling factorial $x(x-1)\cdots(x-t+1)$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact planar density obstructions}\label{sec:density}
+
+For any graph $H$ with $v(H) \ge 2$, define
+\[
+d_1(H) = \frac{e(H)}{v(H) - 1}, \qquad
+m_1(H) = \max_{J \subseteq H,\, v(J) \ge 2} d_1(J),
+\]
+where the maximum ranges over all subgraphs (not necessarily connected or induced), and set
+\[
+D_\Delta = \sup\{m_1(H) : H \text{ planar},\; \Delta(H) \le \Delta\}.
+\]
+
+\begin{theorem}[Exact $1$-density profile]\label{thm:density}
+We have $D_0 = 0$, and
+\begin{equation}\label{eq:profile}
+\begin{array}{c|rrrrrr}
+\Delta & 1 & 2 & 3 & 4 & 5 & \ge 6 \\ \hline
+D_\Delta & 1 & 3/2 & 2 & 12/5 & 30/11 & 3.
+\end{array}
+\end{equation}
+For $\Delta = 1, 2, 3, 4, 5$, the value $D_\Delta$ is attained respectively by $K_2$, $K_3$, $K_4$, the octahedral graph, and the icosahedral graph. For $\Delta \ge 6$, the supremum $3$ is not attained by any finite planar graph.
+\end{theorem}
+
+\begin{proof}
+Because planarity and a maximum-degree bound are hereditary, $D_\Delta$ equals the supremum of $d_1(J)$ over all planar graphs $J$ with $v(J) \ge 2$ and $\Delta(J) \le \Delta$. For every planar graph $J$ on $v \ge 3$ vertices, the degree-sum formula and Euler's inequality yield
+\begin{equation}\label{eq:envelope}
+e(J) \le \min\left\{\frac{\Delta v}{2},\; 3v - 6\right\}, \qquad
+d_1(J) \le \min\left\{\frac{\Delta v}{2(v - 1)},\; 3 - \frac{3}{v - 1}\right\}.
+\end{equation}
+The first argument inside the minimum decreases strictly with $v$, while the second increases strictly with $v$. For $\Delta \in \{2, 3, 4, 5\}$, the two curves intersect at the integer vertex count $v = 12/(6 - \Delta) \in \{3, 4, 6, 12\}$, giving the maximum value $6\Delta/(6 + \Delta) \in \{3/2, 2, 12/5, 30/11\}$. Since $v = 2$ gives $d_1(J) \le 1$, these are global upper bounds. For $\Delta = 1$, a matching satisfies $e(J) \le v/2 \le v - 1$, with equality at $K_2$. The five listed graphs are planar, $\Delta$-regular, and attain both bounds in~\eqref{eq:envelope} for $\Delta \ge 2$. For $\Delta \ge 6$, inequality~\eqref{eq:envelope} gives $d_1(J) \le 3 - 3/(v - 1) < 3$ for every finite $v$, while Lemma~\ref{lem:tube} below constructs degree-six triangulations whose $1$-density tends to $3$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/density_witnesses.pdf}
+\caption{Extremal planar $1$-density witnesses for maximum-degree bounds $\Delta = 3, 4, 5$: the tetrahedron $K_4$ ($d_1 = 2$), the octahedron ($d_1 = 12/5$), and the icosahedron ($d_1 = 30/11$).}
+\label{fig:witnesses}
+\end{figure}
+
+\begin{lemma}[Explicit degree-six triangulations]\label{lem:tube}
+For every integer $k \ge 1$, there exists a planar triangulation $T_k$ with $v(T_k) = 3k + 2$, $e(T_k) = 9k$, and $\Delta(T_k) \le 6$. Moreover, $T_k$ is strictly $1$-balanced and satisfies
+\[
+m_1(T_k) = 3 - \frac{3}{3k + 1} \longrightarrow 3 \qquad (k \to \infty).
+\]
+\end{lemma}
+
+\begin{proof}
+Take $k$ disjoint triangular rings with vertices $(i, j)$ for $1 \le i \le k$ and $j \in \mathbb{Z}/3\mathbb{Z}$, keeping all $3k$ ring edges. Between consecutive rings $i$ and $i+1$, insert the six edges $(i,j)(i+1,j)$ and $(i,j)(i+1,j+1)$ for $j \in \mathbb{Z}/3\mathbb{Z}$. Finally, add two cap vertices, one adjacent to all three vertices of ring $1$ and the other to all three vertices of ring $k$. Embedding the rings as nested concentric triangles in the plane, triangulating each intervening annulus with the slanted diagonals, and placing the two caps inside the innermost and outside the outermost triangles yields a spherical triangulation (including $k = 1$, which is the octahedron).
+
+The vertex and edge counts are $3k + 2$ and $3k + 6(k-1) + 6 = 9k$. Interior ring vertices have degree $6$, end-ring vertices have degree $5$ when $k \ge 2$ (and $4$ when $k = 1$), and both caps have degree $3$. Every planar triangulation on $v \ge 4$ vertices has $d_1 = 3 - 3/(v - 1)$, whereas any proper subgraph on $s \ge 3$ vertices satisfies $d_1 \le 3 - 3/(s - 1) < 3 - 3/(v - 1)$ (and $s = 2$ gives $d_1 \le 1$), while removing edges from all $v$ vertices strictly lowers $d_1$. Thus $T_k$ is strictly $1$-balanced with $m_1(T_k) = d_1(T_k)$.
+\end{proof}
+
+\begin{proposition}[Finite packing obstruction]\label{prop:packing}
+Let $H$ be a fixed planar graph with $h \ge 2$ vertices, $e \ge 1$ edges, $A_H = \aut(H)$, and $\Delta(H) \le \Delta$. For every $n \ge h$,
+\begin{equation}\label{eq:packing}
+\PP(\cU_{n,\Delta}) \le \min\left\{1,\; \frac{\fall{n}{h}\, p^e}{A_H \lfloor n/h \rfloor}\right\}.
+\end{equation}
+In particular, $\PP(\cU_{n,\Delta}) \to 0$ whenever $p = o(n^{-(h-1)/e})$.
+\end{proposition}
+
+\begin{proof}
+The $n$-vertex graph formed by $\lfloor n/h \rfloor$ vertex-disjoint copies of $H$ plus $n - h\lfloor n/h \rfloor$ isolated vertices lies in $\cP_{n,\Delta}$. Whenever it embeds in $G(n,p)$, the total number $Y_H$ of copies of $H$ in $G(n,p)$ is at least $\lfloor n/h \rfloor$. Since $\EE Y_H = \fall{n}{h} p^e / A_H$, Markov's inequality yields~\eqref{eq:packing}, and the right-hand side is $O(n^{h-1} p^e)$.
+\end{proof}
+
+\begin{corollary}[Sharp polynomial envelope for fixed density witnesses]\label{cor:envelope}
+Over all fixed planar witnesses $H$ with $\Delta(H) \le \Delta$, the sharpest polynomial lower-bound exponent $1/d_1(H)$ obtained from Proposition~\ref{prop:packing} is $1, 2/3, 1/2, 5/12, 11/30$ for $\Delta = 1, 2, 3, 4, 5$, respectively. For $\Delta \ge 6$ the infimum of these exponents is $1/3$, unattained by any fixed graph.
+\end{corollary}
+
+\begin{proof}
+Smaller values of $1/d_1(H)$ yield larger necessary edge probabilities $n^{-1/d_1(H)}$. Apply Theorem~\ref{thm:density} and Lemma~\ref{lem:tube}.
+\end{proof}
+
+\begin{theorem}[Spanning degree-six constant lower bound]\label{thm:constant}
+For every fixed $0 < c < e^{1/3}$ and every fixed $\Delta \ge 6$,
+\[
+p \le c n^{-1/3} \quad \Longrightarrow \quad \PP(\cU_{n,\Delta}) \longrightarrow 0.
+\]
+\end{theorem}
+
+\begin{proof}
+For $n \ge 5$, set $k = \lfloor (n - 2)/3 \rfloor$ and pad $T_k$ with $n - (3k+2) \in \{0, 1, 2\}$ isolated vertices to obtain an $n$-vertex planar graph $H_n \in \cP_{n,\Delta}$ with $e_n = 9k = 3n - O(1)$ edges. At most $n!$ injections embed $V(H_n)$ into the host, so a union bound gives $\PP(\cU_{n,\Delta}) \le \PP(H_n \subseteq G(n,p)) \le n! p^{e_n}$. At $p = c n^{-1/3}$, Stirling's approximation yields
+\[
+\log(n! p^{e_n}) = n(3 \log c - 1) + O(\log n) \longrightarrow -\infty
+\]
+whenever $c < e^{1/3}$. Monotonicity in $p$ extends the result to all $p \le c n^{-1/3}$.
+\end{proof}
+
+\subsection{Logarithmic refinements from factor theorems}\label{subsec:factors}
+
+Each of the five extremal witnesses in Theorem~\ref{thm:density} is strictly $1$-balanced (by Lemma~\ref{lem:tube} for $K_4$, the octahedron, and the icosahedron, and immediately for $K_2$ and $K_3$). Along orders $n$ divisible by $h = v(H)$, the Johansson--Kahn--Vu factor theorem~\cite{JKV} therefore adds a $(\log n)^{1/e(H)}$ factor to the necessary threshold order for containing an $H$-factor, and the sharp-threshold theorem of Burghart, Heckel, Kaufmann, M\"uller, and Pasch~\cite[Theorems~1.1 and~1.5]{Sharp} specifies the leading constant:
+\begin{equation}\label{eq:sharpfactor}
+p_H^* = \left(\frac{\aut(H)}{h!}\, \frac{\log n}{\binom{n-1}{h-1}}\right)^{1/e(H)}
+      = (1 + o(1))\left(\frac{\aut(H)}{h}\, \frac{\log n}{n^{h-1}}\right)^{1/e(H)}.
+\end{equation}
+For any fixed $\eta > 0$ and $h \mid n$, no $H$-factor exists with high probability when $p \le (1 - \eta) p_H^*$. Table~\ref{tab:factors} records the resulting necessary factor scales for $\Delta = 1, \dots, 5$. In particular, the octahedral ($\Delta = 4$) and icosahedral ($\Delta = 5$) witnesses give strictly stronger necessary scales than reusing a $K_4$-factor at those degree bounds.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Strictly $1$-balanced planar witnesses and their necessary $H$-factor scales $p_H^*$ along $h \mid n$ via~\cite{JKV,Sharp}.}
+\label{tab:factors}
+\begin{tabular}{@{}ccrrcl@{}}
+\toprule
+$\Delta$ & $H$ & $h$ & $e(H)$ & $\aut(H)$ & Necessary factor scale $p_H^*$ \\ \midrule
+1 & $K_2$ & 2 & 1 & 2 & $\log n / n$ \\
+2 & $K_3$ & 3 & 3 & 6 & $(2 \log n / n^2)^{1/3}$ \\
+3 & $K_4$ & 4 & 6 & 24 & $(6 \log n / n^3)^{1/6}$ \\
+4 & Octahedron & 6 & 12 & 48 & $(8 \log n / n^5)^{1/12}$ \\
+5 & Icosahedron & 12 & 30 & 120 & $(10 \log n / n^{11})^{1/30}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{A sharp obstruction to arbitrary rooted completion}\label{sec:cone}
+
+Let $X$ and $U$ be fixed disjoint vertex sets with $|X| = N$ and $|U| = m$, where $m/N \to \rho \in (0, \infty)$ as $N \to \infty$. Edges inside $X$ and between $X$ and $U$ are included independently with probability $p$ (edges inside $U$ play no role), forming an induced bipartite-plus-internal restriction of $G(N + m, p)$ with reservoir $U$ fixed before exposing edges.
+
+Fix a simple graph $F$ on $d \ge 1$ vertices with $b = e(F)$ edges and $A = \aut(F)$. A copy of $F$ in $K_X$ specifies its $d$-vertex image set together with its edge set, so distinct edge embeddings on the same $d$-subset are counted separately and there are $\fall{N}{d}/A$ possible copies. Let $F^+$ be the cone obtained by adding one apex adjacent to every vertex of $F$. Call a present copy $C \subseteq G[X]$ \emph{bad} if
+\[
+U \cap \bigcap_{x \in V(C)} N_G(x) = \varnothing,
+\]
+and let $Z_F$ denote the number of bad copies. Thus $Z_F = 0$ if and only if every present copy of $F$ in $X$ extends to a copy of $F^+$ with its apex in $U$.
+
+\begin{theorem}[Rooted cone critical window]\label{thm:cone}
+Set $a = d - b/d > 0$. Assume $N \to \infty$, $m/N \to \rho \in (0, \infty)$, and
+\begin{equation}\label{eq:window}
+m p^d = a \log N + \frac{b}{d} \log\log N + c + o(1), \qquad c \in \mathbb{R}.
+\end{equation}
+Then
+\begin{equation}\label{eq:poisson}
+Z_F \xrightarrow{\mathrm{d}} \Poi(\lambda_F), \qquad
+\lambda_F = \frac{(a/\rho)^{b/d}}{A}\, e^{-c}, \qquad
+\PP(Z_F = 0) \longrightarrow e^{-\lambda_F}.
+\end{equation}
+Moreover, for any fixed $\varepsilon > 0$, $\PP(Z_F = 0) \to 1$ whenever $m p^d \ge (a + \varepsilon)\log N$, whereas for any fixed $\gamma \in (0, a)$, $\PP(Z_F = 0) \to 0$ when $m p^d = \gamma \log N$.
+\end{theorem}
+
+Note that when $b > 0$, the event $\{Z_F = 0\}$ is not monotone in $p$ (it holds vacuously at $p = 0$ because no copy of $F$ is present), so Theorem~\ref{thm:cone} identifies the sharp upper completion transition rather than a global monotone threshold.
+
+We first isolate the combinatorial overlap exponent governing higher factorial moments.
+
+\begin{lemma}[Overlap exponent]\label{lem:overlap}
+Consider $t \ge 1$ distinct copies of $F$ in $K_X$. Let $v$ and $f$ be the numbers of vertices and edges in their union, and let $k$ be the number of distinct $d$-vertex image sets among them. Then
+\[
+v - \frac{f}{d} - k a \le 0,
+\]
+with equality if and only if the $t$ copies are pairwise vertex-disjoint; in every other case, $v - f/d - ka \le -1/d$.
+\end{lemma}
+
+\begin{proof}
+Select one representative copy on each of the $k$ distinct image sets and add them sequentially. If a new representative shares $r$ vertices and $s$ edges with the union of preceding representatives, it changes $v - f/d - k a$ by
+\[
+(d - r) - \frac{b - s}{d} - \left(d - \frac{b}{d}\right) = -r + \frac{s}{d}.
+\]
+Because every shared edge joins two of the $r$ shared vertices, $s \le \binom{r}{2} \le r(d - 1)/2$. Hence the increment is $0$ when $r = 0$ and strictly negative whenever $r > 0$. If the $k$ representative sets overlap, the expression is therefore already negative. Appending any remaining copies leaves $v$ and $k$ unchanged and cannot decrease $f$. If all $k$ representative sets are pairwise disjoint but a remaining copy exists, it shares its $d$-vertex set with one representative while differing in at least one edge, so it strictly increases $f$ and renders the expression negative. Otherwise all $t$ copies are pairwise vertex-disjoint and equality holds. Because $v - f/d - k a$ is an integer multiple of $1/d$, any strict inequality is at most $-1/d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cone}]
+Write $q = p^d$ and $L = m q$. Under~\eqref{eq:window}, we have $p = \Theta((\log N / N)^{1/d})$, $m p^{d+1} = L p = o(1)$, and $m q^2 = L^2 / m = o(1)$. Independence of internal and cross edges gives the exact mean
+\begin{equation}\label{eq:conemean}
+\EE Z_F = \frac{\fall{N}{d}}{A}\, p^b (1 - q)^m.
+\end{equation}
+Substituting $p^b = (L/m)^{b/d} = (a/\rho)^{b/d} N^{-b/d} (\log N)^{b/d} (1 + o(1))$ and $(1 - q)^m = e^{-L + o(1)}$ gives $\EE Z_F \to \lambda_F$ as in~\eqref{eq:poisson}.
+
+Fix $t \ge 1$ and expand $\EE\fall{Z_F}{t}$ over ordered $t$-tuples of distinct copies of $F$. For a tuple spanning $k$ distinct $d$-vertex image sets and a fixed reservoir vertex $u \in U$, let $E_i$ be the event that $u$ is adjacent to all vertices of the $i$-th image set. Then $\PP(E_i) = q$, and any two distinct $d$-sets have union size at least $d + 1$, so the first two Bonferroni inequalities give uniformly
+\[
+\PP\!\left(\bigcap_{i=1}^k E_i^c\right) = 1 - k q + O_t(p^{d+1}).
+\]
+Since distinct vertices of $U$ expose independent cross edges, the probability that all $k$ sets are bad equals
+\begin{equation}\label{eq:jointbad}
+\bigl(1 - k q + O_t(p^{d+1})\bigr)^m = e^{-k L + o(1)},
+\end{equation}
+independently of the internal edges (which occur with probability $p^f$). Grouping by isomorphism type of the union yields finitely many patterns for fixed $F$ and $t$, each containing $O_{F,t}(N^v)$ tuples and contributing
+\begin{equation}\label{eq:pattern}
+O_{F,t}\!\left(N^{v - f/d - k a} (\log N)^{(f - k b)/d} e^{-k c}\right).
+\end{equation}
+By Lemma~\ref{lem:overlap}, every non-disjoint pattern carries a negative power of $N$ at most $-1/d$ and contributes $o(1)$. The $\fall{N}{dt}/A^t$ ordered tuples of pairwise vertex-disjoint copies use disjoint internal and cross edge sets, contributing exactly
+\[
+\frac{\fall{N}{dt}}{A^t}\, p^{b t} (1 - q)^{m t} \longrightarrow \lambda_F^t.
+\]
+Hence $\EE\fall{Z_F}{t} \to \lambda_F^t$ for every $t \ge 1$. Applying the alternating Bonferroni bounds to
+\[
+\PP(Z_F = j) = \sum_{\ell \ge 0} \frac{(-1)^\ell}{j!\, \ell!}\, \EE\fall{Z_F}{j + \ell}
+\]
+for each fixed $j \ge 0$, taking $N \to \infty$ in each finite partial sum, and then letting the truncation grow gives $\PP(Z_F = j) \to e^{-\lambda_F} \lambda_F^j / j!$, proving~\eqref{eq:poisson}.
+
+For the upper regime, $\EE Z_F = O(N^a L^{b/d} e^{-L})$. Because $L \mapsto L^{b/d} e^{-L}$ decreases for $L > b/d$, taking $L \ge (a + \varepsilon)\log N$ forces $\EE Z_F \to 0$ and $\PP(Z_F = 0) \to 1$. For the lower regime $L = \gamma \log N$ with $\gamma \in (0, a)$, we have $\mu = \EE Z_F = \Theta(N^{a - \gamma} (\log N)^{b/d}) \to \infty$. In $\EE\fall{Z_F}{2}/\mu^2$, overlapping pairs with $k = 2$ distinct image sets have $N$-exponent $v - f/d - 2a \le -1/d < 0$ by Lemma~\ref{lem:overlap}, while pairs sharing the same $d$-vertex set ($k = 1$, $v = d$, $f \ge b + 1$) have $N$-exponent $d - f/d - \gamma - 2(a - \gamma) = \gamma - a - (f - b)/d < 0$. Disjoint pairs contribute $(1 + o(1))\mu^2$, so $\operatorname{Var}(Z_F) = o(\mu^2)$ and Chebyshev's inequality yields $\PP(Z_F = 0) \to 0$.
+\end{proof}
+
+\begin{corollary}[Stars and planar wheel rims]\label{cor:wheel}
+For arbitrary $d$-subsets of $X$ (ignoring edges inside $X$), the completion window is $m p^d = d \log N + c$, with limiting success probability $\exp(-e^{-c}/d!)$. For $d \ge 3$ and present cycle roots $F = C_d$, the completion window is
+\begin{equation}\label{eq:wheel}
+m p^d = (d - 1)\log N + \log\log N + c, \qquad
+\PP(\text{every present } C_d \text{ extends}) \longrightarrow \exp\!\left(-\frac{d - 1}{2 d \rho}\, e^{-c}\right).
+\end{equation}
+The cone $C_d^+$ is the planar wheel $W_d$ of maximum degree $d$.
+\end{corollary}
+
+\begin{proof}
+For edgeless $F$ on $d$ vertices, $b = 0$, $A = d!$, and $a = d$. For $F = C_d$ ($d \ge 3$), $b = d$, $A = 2d$, and $a = d - 1$; every rim vertex of $C_d^+$ has degree $3$ and the hub has degree $d$.
+\end{proof}
+
+\begin{proposition}[Wheel-rim obstruction below the upper transition]\label{prop:sparsewheel}
+Fix $d \ge 3$. Whenever $N p \to \infty$ and $m p^d \to 0$, with high probability there exists a present copy of $C_d$ in $G[X]$ having no common neighbor in $U$.
+\end{proposition}
+
+\begin{proof}
+Let $Y$ count copies of $C_d$ in $G[X]$, so $\EE Y = \fall{N}{d} p^d / (2d) \to \infty$. Two distinct copies of $C_d$ sharing $r \ge 1$ vertices intersect in a proper subgraph of $C_d$, hence a forest of at most $s \le r - 1$ edges. Each overlapping isomorphism type therefore contributes $O(N^{-r} p^{-s}) = O(N^{-1} (Np)^{-(r-1)}) = o(1)$ to $\EE\fall{Y}{2}/(\EE Y)^2$, so Chebyshev's inequality gives $Y \ge \frac{3}{4}\EE Y$ with high probability. Meanwhile, if $W$ counts present copies of $C_d$ in $X$ that do have a common neighbor in $U$, then $\EE W \le m p^d \EE Y = o(\EE Y)$, so Markov's inequality implies $W < \frac{1}{4}\EE Y$ with high probability. Hence $Y - W > 0$ with high probability.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/rooted_window.pdf}
+\caption{Limiting completion curve $\exp(-e^{-c}/2)$ for arbitrary root pairs ($d = 2$) alongside seeded finite measurements at $N = 128$, $m = 2{,}048$ (with nominal $1.96$-SE binomial bars).}
+\label{fig:window}
+\end{figure}
+
+\subsection{Exact finite moment bounds for star completion}\label{subsec:finite}
+
+For edgeless $d$-vertex roots ($b = 0$) and $M = \binom{N}{d}$, the exact first and second factorial moments of the bad-set count $Z$ for any $0 \le p \le 1$ are
+\begin{align}
+\mu := \EE Z &= M (1 - p^d)^m, \label{eq:starmu} \\
+\nu := \EE\fall{Z}{2} &= M \sum_{r=0}^{d-1} \binom{d}{r} \binom{N - d}{d - r} \bigl(1 - 2 p^d + p^{2d - r}\bigr)^m, \label{eq:starf2}
+\end{align}
+taking infeasible binomial coefficients to be zero. Indeed, choosing a second $d$-set intersecting a fixed $d$-set in $r$ vertices gives union size $2d - r$, so each reservoir vertex independently misses both extensions with probability $1 - 2 p^d + p^{2d - r}$. For $\mu > 0$, Markov's inequality and Cauchy--Schwarz yield the finite envelope
+\begin{equation}\label{eq:finitebounds}
+\max\{0,\, 1 - \mu\} \le \PP(Z = 0) \le 1 - \frac{\mu^2}{\mu + \nu}.
+\end{equation}
+
+\section{Implications for planar universality and excluded minors}\label{sec:implications}
+
+Consider an embedding proof that first places a neighborhood of a hub vertex inside $X$ and then searches for the hub inside a pre-reserved linear reservoir $U$. If the argument requires every legal image of that neighborhood to admit a hub in $U$, it implies the rooted-completion event $\{Z_F = 0\}$. For a degree-$d$ wheel hub ($d \ge 4$), even restricting legal root images to already-present copies of $C_d$ demands the window~\eqref{eq:wheel}, whose scale is $p = \Theta((\log n / n)^{1/d})$.
+
+In particular, for any fixed $d \ge 4$ and $0 < \varepsilon < 1/3 - 1/d$, setting $p = n^{-1/3 + \varepsilon}$ with $N, m = \Theta(n)$ gives $m p^d = \Theta(n^{1 - d/3 + d\varepsilon}) \to 0$ and $N p \to \infty$. Proposition~\ref{prop:sparsewheel} then ensures with high probability that some present $C_d$ in $X$ cannot be completed in $U$. Thus no proof requiring arbitrary wheel-rim completion can reach the conjectured $n^{-1/3 + \varepsilon}$ scale for $\cP_{n,\Delta}$ whenever $\Delta \ge 4$.
+
+This barrier depends critically on the quantifier order. Ordinary universality asks only that for every target $H$ there exists \emph{some} embedding, whereas rooted completion demands that \emph{every} root embedding extends. Even deterministically, a star on leaves $a_1, \dots, a_d$ with center $u$ together with isolated vertices $b_1, \dots, b_d$ contains the star while the prescribed root set $\{b_1, \dots, b_d\}$ has no common neighbor. Adaptive selection of favorable root images (as in~\cite[Section~5]{FN}), joint embedding, or absorption can bypass universal rooted completion; Theorem~\ref{thm:cone} therefore obstructs non-adaptive completion steps without transferring the $n^{-1/d}$ scale to the true universality threshold.
+
+The same mechanisms apply to fixed excluded-minor classes. Theorem~\ref{thm:cone} is a host-side property that obstructs universal rooted completion whenever the target class contains the relevant star or wheel (padded with isolates). Likewise, Proposition~\ref{prop:packing} and Theorem~\ref{thm:constant} transfer verbatim to every class closed under disjoint unions that contains all planar graphs---in particular, whenever the excluded minor is connected and nonplanar. When the forbidden minor is disconnected, closure under disjoint unions can fail (for example, two $2K_2$-minor-free edges form $2K_2$), so packing arguments must respect the specific minor structure.
+
+\section{Computational checks and numerical illustrations}\label{sec:verify}
+
+The companion script \texttt{verify.py} (archived in the public repository with fixed seed $393171$ and single-threaded numerical execution) reproduces all finite enumerations, exact rational checks, and Figures~\ref{fig:witnesses} and~\ref{fig:window}:
+\begin{enumerate}
+\item Exhaustive density scans across all $1{,}253$ unlabelled graphs on at most $7$ vertices ($1{,}016$ planar, $1{,}014$ nontrivial), confirming the exact finite atlas maxima and verifying the Euler--degree envelope for $\Delta \le 12$ and $v \le 2{,}000$.
+\item Exact automorphism counts and strict $1$-balance checks over all vertex subsets of the five Platonic witnesses ($K_2, K_3, K_4$, octahedron, icosahedron).
+\item Explicit construction, planarity certification, face-degree enumeration, and $m_1$ checks for the capped triangular cylinders $T_k$ ($1 \le k \le 60$) and padded spanning targets ($5 \le n \le 500$).
+\item Exact rational evaluation of the first three factorial moments and the finite envelope~\eqref{eq:finitebounds} across all bipartite host configurations in five small star-completion models, plus exhaustive $N = 4, m = 2$ internal-and-cross-edge enumeration ($16{,}384$ configurations) for $C_3$, $C_4$, and $K_2 \sqcup K_1$ roots, confirming Lemma~\ref{lem:overlap} across all ordered pair and triple overlap patterns.
+\item Exhaustive universality enumeration over all $1{,}024$ labelled hosts on $n = 5$ vertices against all unlabelled planar targets; for instance, at $n = 5$ and $p = 1/2$, the exact probabilities of $\cU_{5,\Delta}$ for $\Delta = 0, 1, 2, 3, 4$ are $1$, $237/256$, $103/512$, $41/1024$, and $11/1024$.
+\item $2{,}000$ seeded Monte Carlo trials at $N = 128$, $m = 2{,}048$ illustrating the limiting success curve of Corollary~\ref{cor:wheel} in Figure~\ref{fig:window}.
+\end{enumerate}
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds on the planar-universality problem recorded by J.~Han~\cite{Han}, the spanning-universality bounds of A.~Ferber, R.~Nenadov, G.~Kronenberg, and K.~Luh~\cite{FN,FKL}, the factor thresholds of A.~Johansson, J.~Kahn, V.~Vu, F.~Burghart, A.~Heckel, M.~Kaufmann, N.~M\"uller, and M.~Pasch~\cite{JKV,Sharp}, the extension framework of J.~Spencer~\cite{Spencer}, and recent sparse-graph developments~\cite{ABL,Making,VZ}. While the sufficient universality bounds~\eqref{eq:upper} and factor thresholds~\eqref{eq:sharpfactor} are prior work~\cite{FN,JKV,Sharp}, the exact $1$-density classification across all degree bounds with capped cylinder witnesses (Theorem~\ref{thm:density}, Lemma~\ref{lem:tube}, Theorem~\ref{thm:constant}) and the self-contained Poisson window and sparse wheel-rim barrier for fixed-reservoir rooted completion (Theorem~\ref{thm:cone}, Lemma~\ref{lem:overlap}, Corollary~\ref{cor:wheel}, Proposition~\ref{prop:sparsewheel}) are new contributions of this work. Research, literature verification, and computational checks were carried out by multiple AI agents, including OpenAI Codex, Anthropic Claude, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/planar-graph-universality-obstructions}
+archive the LaTeX source, vector figures, and standalone Python verification script (\texttt{verify.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{Han,FN,Spencer}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 8 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample construction on small and boundary cases (such as $k = 1$, $b = 0$, disconnected excluded minors, and non-monotonicity of $\{Z_F = 0\}$), exact rational and enumeration verification scripts (\texttt{verify.py}), and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate claims (such as conflating the rooted-completion barrier with a lower bound on ordinary universality or assuming disjoint-union closure for disconnected forbidden minors) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (including published articles~\cite{FN,FKL,JKV} and preprints~\cite{Sharp,VZ}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed the standalone Python verification script (\texttt{verify.py}) combining exact rational arithmetic, graph-atlas enumeration, and seeded numerical checks (floating-point tolerance $10^{-12}$) across 1253 cases ($v \le 7$ graph atlas), 60 cases ($1 \le k \le 60$ capped cylinders), 16384 configurations ($N = 4, m = 2$ root-and-cross enumeration), 1024 cases (all labelled $5$-vertex hosts), and 2000 runs ($N = 128, m = 2048$ reservoir simulations), re-deriving load-bearing constants from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks, simulations, and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open problems remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{Han}
+J.~Han,
+\emph{The threshold of planar graphs},
+Talk~5, in \emph{2025 Developments in Combinatorics Workshop}, p.~10,
+\url{https://www.ibs.re.kr/ecopro/wp-content/uploads/2025/10/2025-Developments-in-Combinatorics-Workshop.pdf}.
+
+\bibitem{FN}
+A.~Ferber and R.~Nenadov,
+\emph{Spanning universality in random graphs},
+Random Structures Algorithms \textbf{53} (2018), 604--637,
+\href{https://doi.org/10.1002/rsa.20816}{doi:10.1002/rsa.20816}, arXiv:1707.07914.
+
+\bibitem{FKL}
+A.~Ferber, G.~Kronenberg, and K.~Luh,
+\emph{Optimal threshold for a random graph to be $2$-universal},
+Trans. Amer. Math. Soc. \textbf{372} (2019), 4239--4262,
+\href{https://doi.org/10.1090/tran/7727}{doi:10.1090/tran/7727}, arXiv:1612.06026.
+
+\bibitem{JKV}
+A.~Johansson, J.~Kahn, and V.~Vu,
+\emph{Factors in random graphs},
+Random Structures Algorithms \textbf{33} (2008), 1--28,
+\href{https://doi.org/10.1002/rsa.20224}{doi:10.1002/rsa.20224}, arXiv:0803.3406.
+
+\bibitem{Sharp}
+F.~Burghart, A.~Heckel, M.~Kaufmann, N.~M\"uller, and M.~Pasch,
+\emph{Sharp thresholds for factors in random graphs},
+arXiv:2411.14138v2, 2025.
+
+\bibitem{ABL}
+P.~Allen, J.~B\"ottcher, and A.~Liebenau,
+\emph{Universality for graphs of bounded degeneracy},
+Random Structures Algorithms \textbf{68} (2026), e70055,
+\href{https://doi.org/10.1002/rsa.70055}{doi:10.1002/rsa.70055}.
+
+\bibitem{Making}
+P.~Allen, J.~B\"ottcher, Y.~Kohayakawa, H.~S.~Naves, and Y.~Person,
+\emph{Making spanning graphs},
+Combinatorica \textbf{46} (2026), article~33,
+\href{https://doi.org/10.1007/s00493-026-00228-9}{doi:10.1007/s00493-026-00228-9}.
+
+\bibitem{VZ}
+S.~Vakhrushev and M.~Zhukovskii,
+\emph{Spanning triangulations in random graphs},
+arXiv:2605.20361v2, 2026.
+
+\bibitem{Spencer}
+J.~Spencer,
+\emph{Threshold functions for extension statements},
+J. Combin. Theory Ser. A \textbf{53} (1990), 286--305,
+\href{https://doi.org/10.1016/0097-3165(90)90061-Z}{doi:10.1016/0097-3165(90)90061-Z}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
