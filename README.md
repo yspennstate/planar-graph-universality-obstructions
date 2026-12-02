@@ -1,6 +1,6 @@
 # Density obstructions and a sharp rooted-completion barrier for planar universality
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 This repository contains the LaTeX manuscript, vector figures, and standalone Python verification script (`verify.py`) establishing two self-contained obstruction results for spanning planar universality in $G(n,p)$:
