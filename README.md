@@ -10,6 +10,6 @@ This repository contains the LaTeX manuscript, vector figures, and standalone Py
 2. **Sharp rooted-completion barrier:** a Poisson limit for bad $F$-root copies in $X$ with no common neighbor in a fixed disjoint reservoir $U$ ($|U| \sim \rho |X|$) inside the critical window $m p^d = (d - e(F)/d)\log N + (e(F)/d)\log\log N + c$, giving a precise barrier to non-adaptive wheel-rim completion strategies.
 
 ## Contents
-- `main.tex` / `main.pdf` — self-contained manuscript.
+- `main.tex` / [`main.pdf`](main.pdf) — self-contained manuscript.
 - `figures/density_witnesses.pdf`, `figures/rooted_window.pdf` — vector figures.
 - `verify.py` — standalone reproducible verification script (`python verify.py`, seed `393171`, `rc=0`).
